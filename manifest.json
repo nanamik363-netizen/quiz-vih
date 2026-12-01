@@ -1,0 +1,26 @@
+{
+  "name": "Quiz VIH/SIDA : Vrai ou faux ?",
+  "short_name": "Quiz VIH",
+  "description": "Teste tes connaissances sur le VIH et le sida avec un quiz Vrai ou faux.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e4e0d0",
+  "theme_color": "#c8102e",
+  "icons": [
+    {
+      "src": "icons/aids.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/humano.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

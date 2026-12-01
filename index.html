@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz VIH/SIDA : Vrai ou Faux ?</title>
+
+  <!-- Couleur de la barre du navigateur sur téléphone -->
+  <meta name="theme-color" content="#c8102e">
+
+  <!-- Fichiers de l'application installable (PWA) -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/aids.jpeg">
+  <link rel="apple-touch-icon" href="icons/aids.jpeg">
+
+  <!-- Design -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app">
+    <div class="mouse"></div>
+    <div class="bigmouse"></div>
+
+    <!-- page accueil -->
+    <section id="ecran-accueil" class="ecran actif">
+      <div class="logo" aria-hidden="true">🎗️</div>
+      <h1>Vrai ou faux ?</h1>
+      <p class="sous-titre">Teste tes connaissances sur le VIH et le sida.et apprends plus dessus</p>
+      <button id="btn-commencer" class="btn btn-principal" type="button">Commencer</button>
+    </section>
+
+    <!-- page questions -->
+    <section id="ecran-quiz" class="ecran">
+      <div class="entete">
+        <!-- Anneau de progression : le JS règle la variable --p (0 à 100) -->
+        <div id="anneau" class="anneau" role="img" aria-label="Progression du quiz">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="anneau-fond" cx="60" cy="60" r="52" pathLength="100"></circle>
+            <circle class="anneau-valeur" cx="60" cy="60" r="52" pathLength="100"></circle>
+          </svg>
+          <span id="compteur" class="anneau-texte">1/10</span>
+        </div>
+        <span id="score-courant" class="score-courant">Score : 0</span>
+      </div>
+
+      <h2 id="question">La question s'affiche ici.</h2>
+
+      <div id="zone-choix" class="choix">
+        <button id="btn-vrai" class="btn btn-vrai" type="button">Vrai</button>
+        <button id="btn-faux" class="btn btn-faux" type="button">Faux</button>
+      </div>
+
+      <!-- Cachée tant que la personne n'a pas répondu -->
+      <div id="zone-explication" class="explication cache" aria-live="polite">
+        <p id="resultat" class="resultat"></p>
+        <p id="explication"></p>
+        <button id="btn-suivant" class="btn btn-principal" type="button">Suivant</button>
+      </div>
+    </section>
+
+    <!-- page résultat final -->
+    <section id="ecran-final" class="ecran">
+      <h2>Quiz terminé</h2>
+      <div id="anneau-final" class="anneau grand" role="img" aria-label="Score final">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="anneau-fond" cx="60" cy="60" r="52" pathLength="100"></circle>
+          <circle class="anneau-valeur" cx="60" cy="60" r="52" pathLength="100"></circle>
+        </svg>
+        <span id="score-final" class="anneau-texte">0/10</span>
+      </div>
+      <p id="message-final"></p>
+      <button id="btn-rejouer" class="btn btn-principal" type="button"> voulez vous Rejouer?</button>
+    </section>
+
+  </main>
+
+  <!-- Enregistre le service worker (fonctionnement hors ligne) -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js');
+      });
+    }
+  </script>
+
+  <!-- Questions et logique du quiz -->
+  <script src="script.js"></script>
+</body>
+</html>

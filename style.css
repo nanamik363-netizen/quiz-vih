@@ -1,0 +1,331 @@
+/* =========================================================
+   Quiz VIH/SIDA : Vrai ou faux ?
+   ========================================================= */
+
+/* ---------- Couleurs et réglages ---------- */
+:root {
+  --fond-page: #4f4e5e;
+  --carte: #524d40;
+  --carte-claire: #625c4d;
+  --piste: #6f6a5b;
+  --texte: #f6f3ea;
+  --texte-doux: #d3cdbb;
+  --vert: #5fcf6b;
+  --rouge: #c8102e;
+  --rouge-clair: #ef7a72;
+  --police: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--fond-page);
+  font-family: var(--police);
+  color: var(--texte);
+  cursor: none;
+}
+.bigmouse{
+     width: 70px;
+     height: 70px;
+     border-radius: 70px;
+     border: 2px solid rgba(255, 255, 255, 0.205);
+     background: rgba(81, 83, 85, 0.473);
+     z-index: -1;
+     position: absolute;
+     transform: translate(-50%,-50%);
+     transition: 0.3S ease;
+     
+ }
+ .mouse{
+     width: 25px;
+     height: 25px;
+     border-radius: 50px;
+     border: 3px solid rgba(255, 255, 255, 0.418);
+     background: rgba(243, 248, 248, 0.863);
+     z-index: -1;
+     position: absolute;
+     transform: translate(-50%,-50%);
+     
+ }
+
+/* La carte sombre qui contient tout le quiz */
+.app {
+  width: 100%;
+  max-width: 460px;
+  padding: 28px 24px;
+  background: var(--carte);
+  border-radius: 36px;
+  box-shadow: 0 15px 35px rgba(40, 36, 25, 0.25);
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+}
+
+/* ---------- Écrans ---------- */
+.ecran {
+  display: none;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ecran.actif {
+  display: flex;
+  animation: apparition 0.25s ease;
+}
+
+#ecran-accueil,
+#ecran-final {
+  align-items: center;
+  text-align: center;
+}
+
+@keyframes apparition {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Classe utilisée par le JS pour masquer un élément */
+.cache {
+  display: none !important;
+}
+
+/* ---------- Accueil ---------- */
+.logo {
+  font-size: 64px;
+  line-height: 1;
+}
+
+h1 {
+  font-size: 2.4rem;
+}
+
+.sous-titre {
+  color: var(--texte-doux);
+  line-height: 1.5;
+}
+
+/* ---------- Anneau de progression ---------- */
+/* Le JS règle la variable --p (de 0 à 100) sur l'élément .anneau */
+.anneau {
+  --p: 0;
+  position: relative;
+  flex: none;
+  width: 84px;
+  height: 84px;
+}
+
+.anneau svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg); /* le trait part du haut */
+}
+
+.anneau circle {
+  fill: none;
+  stroke-width: 9;
+}
+
+.anneau-fond {
+  stroke: var(--piste);
+}
+
+.anneau-valeur {
+  stroke: var(--vert);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--p));
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+.anneau-texte {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Grand anneau de l'écran final */
+.anneau.grand {
+  width: 168px;
+  height: 168px;
+  margin: 8px auto;
+}
+
+.anneau.grand .anneau-texte {
+  font-size: 2.2rem;
+}
+
+/* ---------- Écran des questions ---------- */
+.entete {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.score-courant {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--texte-doux);
+}
+
+#question {
+  font-size: 1.4rem;
+  line-height: 1.35;
+  min-height: 4em; /* évite que la page saute d'une question à l'autre */
+}
+
+.choix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  min-height: 56px;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 20px;
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--texte);
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.btn-principal {
+  width: 100%;
+  background: var(--rouge);
+  color: #ffffff;
+}
+
+/* Vrai et Faux sont neutres : la couleur ne montre que le résultat */
+.btn-vrai,
+.btn-faux {
+  background: var(--carte-claire);
+  border: 2px solid var(--piste);
+}
+
+/* Après la réponse, le JS désactive les deux boutons */
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Le JS ajoute .bonne sur le bon bouton et .mauvaise sur le choix erroné */
+.btn.bonne {
+  opacity: 1;
+  background: var(--vert);
+  border-color: var(--vert);
+  color: #14301a;
+}
+
+.btn.mauvaise {
+  opacity: 1;
+  background: var(--rouge-clair);
+  border-color: var(--rouge-clair);
+  color: #3a0d0a;
+}
+
+/* ---------- Explication ---------- */
+.explication {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+}
+
+.explication p {
+  line-height: 1.5;
+  color: var(--texte-doux);
+}
+
+/* Le JS ajoute .juste ou .erreur sur #resultat */
+.resultat {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.explication .resultat.juste {
+  color: var(--vert);
+}
+
+.explication .resultat.erreur {
+  color: var(--rouge-clair);
+}
+
+/* ---------- Écran final ---------- */
+#message-final {
+  max-width: 34ch;
+  line-height: 1.5;
+  color: var(--texte-doux);
+}
+
+/* ---------- Petits écrans ---------- */
+@media (max-width: 380px) {
+  body {
+    padding: 10px;
+  }
+
+  .app {
+    padding: 22px 16px;
+    border-radius: 28px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  #question {
+    font-size: 1.25rem;
+  }
+
+  .anneau {
+    width: 72px;
+    height: 72px;
+  }
+
+  .anneau.grand {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+/* ---------- Respect de la réduction des animations ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
